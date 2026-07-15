@@ -23,7 +23,9 @@ cp .env.example .env.local
 Open `.env.local` and fill in:
 
 - `GEMINI_API_KEY` — Get one at https://aistudio.google.com/app/apikey
-- `VITE_FORMSPREE_ID` — Sign up at https://formspree.io, create a form, and grab the ID from the form URL.
+
+The Formspree form ID is hardcoded in `src/pages/Contact.tsx` (`useForm('mredqlww')`)
+rather than read from an env var — update it there directly if you need a different form.
 
 ### 3. Run the dev server
 
@@ -65,7 +67,6 @@ gh repo create tranced-website --private --source=. --push
 3. Vercel auto-detects Vite — leave the defaults
 4. Click **Environment Variables** and add:
    - `GEMINI_API_KEY` = your Gemini key
-   - `VITE_FORMSPREE_ID` = your Formspree ID
 5. Click **Deploy**
 
 That's it. You'll get a free `.vercel.app` URL immediately. To use a custom domain, go to **Project Settings → Domains**.
@@ -156,7 +157,5 @@ npm run preview
 ## Troubleshooting
 
 **"AI Service unavailable"** in The Lab page — Make sure `GEMINI_API_KEY` is set in Vercel project settings (Environment Variables) and that you've redeployed since adding it.
-
-**Form says "not configured"** — `VITE_FORMSPREE_ID` is missing from your env vars. Note that Vite only reads env vars at build time, so you need to redeploy after adding it.
 
 **Logo doesn't spin** — Check that you don't have `prefers-reduced-motion` enabled in your OS accessibility settings. The animation is intentionally disabled in that case.
